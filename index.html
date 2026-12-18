@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shakti - Download Android App</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brandGold: '#FACC15',
+            brandGoldDark: '#EAB308',
+            brandGoldHover: '#FDE047',
+            brandOrange: '#EA580C',
+            brandDark: '#1C1917'
+          },
+          boxShadow: {
+            'glow': '0 10px 25px -5px rgba(234, 179, 8, 0.45)',
+            'glow-hover': '0 14px 32px -4px rgba(234, 179, 8, 0.65)',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-br from-yellow-50 via-white to-amber-100 text-stone-900 min-h-screen flex items-center justify-center p-4 sm:p-6 antialiased selection:bg-yellow-300 selection:text-black">
+
+  <!-- Main Card Container in Yellow & White Theme -->
+  <main class="w-full max-w-[440px] bg-white border-2 border-yellow-200 rounded-[28px] p-6 sm:p-8 shadow-2xl shadow-yellow-900/10 relative overflow-hidden">
+    
+    <!-- Subtle Top Ambient Glow -->
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-yellow-300/30 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Custom Shakti Circular Logo -->
+    <div class="flex justify-center mt-2 mb-6 relative z-10">
+      <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 bg-yellow-100 border-2 border-yellow-400 shadow-lg flex items-center justify-center transition-transform duration-300 hover:scale-105">
+        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer White & Yellow Rings -->
+          <circle cx="100" cy="100" r="96" fill="#FFFFFF" />
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#FACC15" stroke-width="10" />
+          <circle cx="100" cy="100" r="79" fill="none" stroke="#CA8A04" stroke-width="2.5" />
+          
+          <!-- Inner White Background -->
+          <circle cx="100" cy="100" r="76" fill="#FFFFFF" />
+
+          <!-- Crown Icon on Top -->
+          <g transform="translate(62, 32) scale(0.76)">
+            <path d="M10 42 L18 16 L36 30 L50 10 L64 30 L82 16 L90 42 Z" fill="#EAB308" stroke="#CA8A04" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="12" y="46" width="76" height="6" rx="3" fill="#EAB308" />
+            <circle cx="18" cy="11" r="4" fill="#FDE047" stroke="#CA8A04" stroke-width="1.5" />
+            <circle cx="50" cy="5" r="4.5" fill="#FDE047" stroke="#CA8A04" stroke-width="1.5" />
+            <circle cx="82" cy="11" r="4" fill="#FDE047" stroke="#CA8A04" stroke-width="1.5" />
+          </g>
+
+          <!-- Bold Shakti Typography -->
+          <text x="100" y="119" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="36" letter-spacing="-0.5" fill="#1C1917">
+            Shakti
+          </text>
+
+          <!-- Stylish Swoosh Underline -->
+          <path d="M44 134 Q100 152 156 132 Q100 143 44 134 Z" fill="#EAB308" />
+          
+          <!-- Subtle Tagline inside Badge -->
+          <text x="100" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" letter-spacing="2.5" fill="#A16207">
+            OFFICIAL
+          </text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Brand Title: Shakti -->
+    <div class="text-center mb-3 relative z-10">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
+        <span class="text-stone-900">Shakti</span> <span class="text-yellow-500">App</span>
+      </h1>
+    </div>
+
+    <!-- Subtitle Description -->
+    <p class="text-center text-stone-600 text-sm sm:text-[15px] leading-relaxed max-w-[300px] mx-auto mb-6 relative z-10">
+      Your app is ready. Download the Android application using the button below.
+    </p>
+
+    <!-- Status Pill Badge -->
+    <div class="flex justify-center mb-6 relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-50 border border-yellow-300 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
+        <span class="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-yellow-800">
+          Android App Available
+        </span>
+      </div>
+    </div>
+
+    <!-- Primary Download APK Button -->
+    <div class="mb-3 relative z-10">
+      <button 
+        id="downloadBtn"
+        onclick="handleDownload()"
+        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-yellow-400 via-yellow-400 to-amber-400 hover:from-yellow-300 hover:to-yellow-400 active:scale-[0.98] text-stone-950 font-extrabold text-base sm:text-lg flex items-center justify-center gap-3 shadow-glow hover:shadow-glow-hover border border-yellow-500/40 transition-all duration-200 cursor-pointer"
+      >
+        <!-- Download Icon -->
+        <svg id="btnIcon" class="w-5 h-5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span id="btnText">Download APK</span>
+      </button>
+    </div>
+
+    <!-- Subtext below button -->
+    <p class="text-center text-xs text-stone-500 font-medium mb-8 relative z-10">
+      Android application package &bull; Direct download
+    </p>
+
+    <!-- Divider Line -->
+    <div class="h-px w-full bg-gradient-to-r from-transparent via-yellow-300 to-transparent mb-6"></div>
+
+    <!-- How to install Section -->
+    <div class="relative z-10">
+      <h2 class="text-center text-sm sm:text-[15px] font-bold text-stone-900 mb-4">
+        How to install
+      </h2>
+
+      <!-- 3-Step Grid -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+        <!-- Step 1 -->
+        <div class="bg-yellow-50/70 border border-yellow-200 rounded-2xl p-3 sm:p-3.5 flex flex-col items-center text-center transition-colors hover:border-yellow-400">
+          <div class="w-7 h-7 rounded-full bg-yellow-400 text-stone-900 font-extrabold text-xs flex items-center justify-center mb-2.5 shadow-sm">
+            1
+          </div>
+          <p class="text-[11px] sm:text-xs text-stone-700 leading-snug font-medium">
+            Tap Download APK
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-yellow-50/70 border border-yellow-200 rounded-2xl p-3 sm:p-3.5 flex flex-col items-center text-center transition-colors hover:border-yellow-400">
+          <div class="w-7 h-7 rounded-full bg-yellow-400 text-stone-900 font-extrabold text-xs flex items-center justify-center mb-2.5 shadow-sm">
+            2
+          </div>
+          <p class="text-[11px] sm:text-xs text-stone-700 leading-snug font-medium">
+            Open the downloaded file
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-yellow-50/70 border border-yellow-200 rounded-2xl p-3 sm:p-3.5 flex flex-col items-center text-center transition-colors hover:border-yellow-400">
+          <div class="w-7 h-7 rounded-full bg-yellow-400 text-stone-900 font-extrabold text-xs flex items-center justify-center mb-2.5 shadow-sm">
+            3
+          </div>
+          <p class="text-[11px] sm:text-xs text-stone-700 leading-snug font-medium">
+            Follow install prompt
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-white border-2 border-yellow-400 text-stone-900 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300 translate-y-4 z-50 w-[90%] max-w-[380px]">
+      <span class="w-2.5 h-2.5 rounded-full bg-yellow-500 shrink-0"></span>
+      <span id="toastMsg">Downloading Shakti_Official_v1.0.apk...</span>
+    </div>
+
+  </main>
+
+  <script>
+    // Handle APK Download Simulation & User Feedback
+    function handleDownload() {
+      const btnText = document.getElementById('btnText');
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+
+      // Update button state briefly
+      btnText.textContent = 'Starting Download...';
+      
+      // Show custom notification
+      toastMsg.textContent = 'Shakti_Official.apk download started! Check your downloads.';
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      // Note: Replace '#' below with your actual hosted .apk file URL when deploying
+      const apkUrl = '#'; 
+      if (apkUrl !== '#') {
+        window.location.href = apkUrl;
+      }
+
+      // Reset button text after 2.5 seconds
+      setTimeout(() => {
+        btnText.textContent = 'Download APK';
+      }, 2500);
+
+      // Hide toast after 4 seconds
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
